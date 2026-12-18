@@ -1,0 +1,21 @@
+
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno y credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+# Respaldos privados
+admin respaldo actual.html
+admin-respaldo.html
+productos-respaldo.json
+
+# Herramientas de migración y administración local
+importar.html
+migrar-supabase.html
+servidor.js

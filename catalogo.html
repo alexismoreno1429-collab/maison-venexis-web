@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos · Maison Venexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+
+  <div class="aviso">MAISON VENEXIS · CONÓCENOS</div>
+
+  <!-- Cabecera -->
+  <header class="cabecera">
+    <div class="cabecera-izq">
+      <a href="index.html" class="cabecera-logo">Maison Venexis</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="cabecera-iconos">
+      <!-- Buscar -->
+      <button class="icono-btn" id="btn-buscar" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+      <!-- Usuario -->
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <!-- Carrito -->
+      <button class="icono-btn carrito-btn" id="btn-carrito" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="carrito-contador" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+  <!-- Barra de búsqueda -->
+  <div class="buscador" id="buscador">
+    <input type="search" id="campo-buscar" placeholder="Buscar perfumes..." autocomplete="off">
+    <button id="cerrar-buscar" aria-label="Cerrar búsqueda">✕</button>
+  </div>
+  <!-- Contenido -->
+  <main class="catalogo">
+    <h1>Productos</h1>
+<!-- Selector de categorías -->
+<div class="selector-categorias">
+    <button type="button" id="btn-equivalentes" class="categoria-activa">
+        Perfumes Equivalentes
+    </button>
+    <button type="button" id="btn-decants">
+        Decants
+    </button>
+</div>
+    <div class="barra-filtros">
+      <span id="contador">0 productos</span>
+      <label>
+        Ordenar por
+        <select id="orden">
+          <option value="az">Alphabetically, A-Z</option>
+          <option value="za">Alphabetically, Z-A</option>
+          <option value="menor">Precio, menor a mayor</option>
+          <option value="mayor">Precio, mayor a menor</option>
+        </select>
+      </label>
+    </div>
+<!-- Sección de decants -->
+<section class="bloque-categoria" id="seccion-decants">
+    <h2 class="titulo-categoria">DECANTS DE 5 ML</h2>
+    <p class="subtitulo-categoria">
+        Descubre tus fragancias favoritas en un formato práctico.
+    </p>
+    <div class="productos catalogo-grid" id="lista-decants"></div>
+</section>
+<!-- Sección de perfumes equivalentes -->
+<section class="bloque-categoria" id="seccion-equivalentes">
+    <h2 class="titulo-categoria">PERFUMES EQUIVALENTES</h2>
+    <p class="subtitulo-categoria">
+        Encuentra tu esencia ideal en diferentes tamaños.
+    </p>
+    <div class="productos catalogo-grid" id="lista-equivalentes"></div>
+</section>
+<p class="sin-productos" id="vacio">
+    Ningún producto coincide con la búsqueda.
+</p>
+  <!-- Pie de página -->
+  <footer class="pie">
+    <h2 class="logo-pie">Maison Venexis</h2>
+    <div class="linea-dorada"></div>
+    <p>Fragancias exclusivas · Estilo premium</p>
+    <hr>
+    <div class="pie-fila">
+      <span>© 2026 Maison Venexis</span>
+      <a href="#">Política de privacidad</a>
+      <span>Hecho con HTML y CSS</span>
+    </div>
+  </footer>
+  <!-- Carrito -->
+  <div class="fondo-carrito" id="fondo-carrito"></div>
+  <aside class="panel-carrito" id="panel-carrito" aria-label="Tu selección">
+    <div class="panel-cabecera">
+      <h2>Tu selección</h2>
+      <button id="cerrar-carrito" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="panel-items" id="items-carrito"></div>
+
+    <div class="panel-pie">
+      <div class="panel-total">
+        <span>Total estimado</span>
+        <strong id="total-carrito">S/ 0.00</strong>
+      </div>
+      <button class="btn-pedido" id="btn-pedido" disabled>Revisar y continuar</button>
+      <button class="btn-vaciar" id="btn-vaciar">Vaciar selección</button>
+      <p class="panel-nota">El total final, stock y envío se confirman en WhatsApp.</p>
+    </div>
+  </aside>
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/51974374060?text=Hola,%20quiero%20información%20de%20sus%20perfumes"
+     class="whatsapp-flotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="#fff" aria-hidden="true">
+      <path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.68-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.6c-1.99 0-3.94-.54-5.64-1.55l-.4-.24-4.06 1.05 1.08-3.96-.26-.41A10.57 10.57 0 0 1 5.4 16c0-5.86 4.75-10.6 10.6-10.6S26.6 10.14 26.6 16 21.86 26.6 16.003 26.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const CLAVE = "maison-venexis-productos";
+    const listaDecants = document.getElementById("lista-decants");
+    const listaEquivalentes = document.getElementById("lista-equivalentes");
+    const seccionDecants = document.getElementById("seccion-decants");
+    const seccionEquivalentes = document.getElementById("seccion-equivalentes");
+    const orden = document.getElementById("orden");
+    const contador = document.getElementById("contador");
+    const vacio = document.getElementById("vacio");
+    const btnBuscar = document.getElementById("btn-buscar");
+    const buscador = document.getElementById("buscador");
+    const campo = document.getElementById("campo-buscar");
+    const cerrar = document.getElementById("cerrar-buscar");
+    let productos = [];
+// Botones para cambiar de categoría
+const btnEquivalentes = document.getElementById("btn-equivalentes");
+const btnDecants = document.getElementById("btn-decants");
+// Categoría que se muestra inicialmente
+const parametros = new URLSearchParams(window.location.search);
+let categoriaActiva = parametros.get("tipo") === "Decant"
+    ? "decants"
+    : "equivalentes";
+    // Cargar productos del administrador
+async function cargarProductosAdmin() {
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("productos")
+            .select("*")
+            .order("created_at", { ascending: false });
+        if (error) throw error;
+        productos = data.map(perfume => ({
+            ...perfume,
+            familiaOlfativa: perfume.familia_olfativa,
+            maticesOlfativos: perfume.matices_olfativos
+        }));
+        listaDecants.innerHTML = "";
+        listaEquivalentes.innerHTML = "";
+        productos.forEach(perfume => {
+            const presentaciones = Array.isArray(perfume.presentaciones)
+                ? perfume.presentaciones
+                : [];
+            const esDecant = perfume.tipo === "Decant";
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "producto";
+            tarjeta.dataset.id = perfume.id;
+            tarjeta.dataset.nombre = perfume.nombre || "";
+            const foto = document.createElement("div");
+            foto.className = "foto";
+            foto.style.cursor = "pointer";
+            foto.addEventListener("click", function () {
+                window.location.href = "perfume.html?id=" +
+                    encodeURIComponent(perfume.id);
+            });
+            if (perfume.imagen) {
+                const imagen = document.createElement("img");
+                imagen.src = perfume.imagen;
+                imagen.alt = perfume.nombre;
+                imagen.loading = "lazy";
+                imagen.style.width = "100%";
+                imagen.style.height = "100%";
+                imagen.style.objectFit = "contain";
+                foto.appendChild(imagen);
+            }
+            const marca = document.createElement("p");
+            marca.className = "marca-producto";
+            marca.textContent = perfume.marca || "Maison Venexis";
+            const nombre = document.createElement("h3");
+            nombre.textContent = (perfume.nombre || "").toUpperCase();
+            nombre.style.cursor = "pointer";
+            nombre.addEventListener("click", function () {
+                window.location.href = "perfume.html?id=" +
+                    encodeURIComponent(perfume.id);
+            });
+            const precio = document.createElement("span");
+            precio.className = "precio-producto";
+            const boton = document.createElement("button");
+            boton.className = "btn-agregar";
+            boton.textContent = "Agregar";
+            const selector = document.createElement("div");
+            selector.className = "selector-tamanos";
+            const tipo = document.createElement("p");
+            tipo.className = "descripcion-tamano";
+            tipo.textContent = esDecant ? "Decant" : "Equivalente";
+            // Presentaciones del producto
+            if (presentaciones.length === 0) {
+                presentaciones.push({
+                    tamano: perfume.tamano || "30 ml",
+                    precio: Number(perfume.precio) || 0,
+                    estado: "Disponible"
+                });
+            }
+            let seleccionada = null;
+            presentaciones.forEach(presentacion => {
+                const opcion = document.createElement("button");
+                opcion.type = "button";
+                opcion.className = "opcion-tamano";
+                opcion.textContent = presentacion.tamano;
+                const agotado = String(presentacion.estado)
+                    .trim().toLowerCase() === "agotado";
+                if (agotado) {
+                    opcion.disabled = true;
+                    opcion.classList.add("agotado");
+                    opcion.title = "Agotado";
+                } else {
+                    opcion.addEventListener("click", function () {
+                        selector.querySelectorAll(".opcion-tamano")
+                            .forEach(btn => btn.classList.remove("activo"));
+                        opcion.classList.add("activo");
+                        seleccionada = presentacion;
+                        tarjeta.dataset.tamano = presentacion.tamano;
+                        tarjeta.dataset.precio = Number(presentacion.precio);
+                        precio.textContent =
+                            "S/. " + Number(presentacion.precio).toFixed(2);
+                        boton.disabled = false;
+                        boton.textContent = "Agregar";
+                    });
+                }
+                selector.appendChild(opcion);
+            });
+            // Elegir la primera presentación disponible
+            const primeraDisponible = presentaciones.find(p =>
+                String(p.estado).trim().toLowerCase() === "disponible"
+            );
+            if (primeraDisponible) {
+                const indice = presentaciones.indexOf(primeraDisponible);
+                selector.children[indice].click();
+            } else {
+                precio.textContent = "Agotado";
+                boton.disabled = true;
+                boton.textContent = "Agotado";
+            }
+            if (esDecant) {
+                tarjeta.dataset.tamano = seleccionada
+                    ? seleccionada.tamano
+                    : presentaciones[0].tamano;
+                tarjeta.append(
+                    foto,
+                    marca,
+                    nombre,
+                    tipo,
+                    precio,
+                    selector,
+                    boton
+                );
+                listaDecants.appendChild(tarjeta);
+            } else {
+                tarjeta.append(
+                    foto,
+                    marca,
+                    nombre,
+                    tipo,
+                    precio,
+                    selector,
+                    boton
+                );
+                listaEquivalentes.appendChild(tarjeta);
+            }
+        });
+        actualizar();
+    } catch (error) {
+        console.error("Error al cargar productos desde Supabase:", error);
+        listaDecants.innerHTML = "<p>No se pudieron cargar los productos.</p>";
+        listaEquivalentes.innerHTML = "<p>No se pudieron cargar los productos.</p>";
+    }
+}
+    // Limpiar texto para facilitar las búsquedas
+    function limpiar(texto) {
+        return texto.toLowerCase().normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+    // Ordenar y filtrar cada sección
+    function ordenarLista(lista) {
+        const items = Array.from(lista.children);
+        items.sort((a, b) => {
+            if (orden.value === "az")
+                return a.dataset.nombre.localeCompare(b.dataset.nombre);
+
+            if (orden.value === "za")
+                return b.dataset.nombre.localeCompare(a.dataset.nombre);
+
+            if (orden.value === "menor")
+                return Number(a.dataset.precio) - Number(b.dataset.precio);
+
+            return Number(b.dataset.precio) - Number(a.dataset.precio);
+        });
+        items.forEach(item => lista.appendChild(item));
+        return items;
+    }
+    function filtrarLista(lista, texto) {
+        const items = ordenarLista(lista);
+        let visibles = 0;
+        items.forEach(item => {
+            const coincide = limpiar(item.dataset.nombre).includes(texto);
+            item.style.display = coincide ? "" : "none";
+            if (coincide) visibles++;
+        });
+        return visibles;
+    }
+    function actualizar() {
+        const texto = limpiar(campo.value.trim());
+        const cantidadDecants = filtrarLista(listaDecants, texto);
+        const cantidadEquivalentes = filtrarLista(listaEquivalentes, texto);
+// Mostrar únicamente la categoría seleccionada
+seccionEquivalentes.style.display =
+    categoriaActiva === "equivalentes" ? "" : "none";
+seccionDecants.style.display =
+    categoriaActiva === "decants" ? "" : "none";
+// Contador de la categoría seleccionada
+const total = categoriaActiva === "equivalentes"
+    ? cantidadEquivalentes
+    : cantidadDecants;
+contador.textContent =
+    total + (total === 1 ? " producto" : " productos");
+vacio.style.display = total === 0 ? "block" : "none";
+    }
+    // Cambiar entre perfumes equivalentes y decants
+    btnEquivalentes.addEventListener("click", function () {
+        categoriaActiva = "equivalentes";
+        btnEquivalentes.classList.add("categoria-activa");
+        btnDecants.classList.remove("categoria-activa");
+        actualizar();
+        document.querySelector(".catalogo").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
+    });
+    btnDecants.addEventListener("click", function () {
+        categoriaActiva = "decants";
+        btnDecants.classList.add("categoria-activa");
+        btnEquivalentes.classList.remove("categoria-activa");
+        actualizar();
+        document.querySelector(".catalogo").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
+    });
+    // Buscador
+    function abrirBuscador() {
+        buscador.classList.add("abierto");
+        campo.focus();
+    }
+    function cerrarBuscador() {
+        buscador.classList.remove("abierto");
+        campo.value = "";
+        actualizar();
+    }
+    btnBuscar.addEventListener("click", function () {
+        if (buscador.classList.contains("abierto")) {
+            cerrarBuscador();
+        } else {
+            abrirBuscador();
+        }
+    });
+    cerrar.addEventListener("click", cerrarBuscador);
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") cerrarBuscador();
+    });
+    campo.addEventListener("input", actualizar);
+    orden.addEventListener("change", actualizar);
+    // Cargar todo
+    cargarProductosAdmin();
+    // Abrir buscador si viene desde el enlace de búsqueda
+    if (location.search.includes("buscar")) {
+        abrirBuscador();
+    }
+});
+</script>
+<script src="carrito.js"></script>
+</body>
+</html>

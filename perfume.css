@@ -1,0 +1,520 @@
+
+/* =====================================
+   MAISON VENEXIS - PÁGINA INDIVIDUAL
+===================================== */
+
+.pagina-perfume {
+    max-width: 1250px;
+    width: 92%;
+    margin: 35px auto 70px;
+    color: #292929;
+}
+
+/* RUTA DE NAVEGACIÓN */
+
+.ruta-perfume {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.ruta-perfume a {
+    color: #80683e;
+    text-decoration: none;
+}
+
+/* INFORMACIÓN PRINCIPAL */
+
+.detalle-perfume {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+/* FOTOGRAFÍA */
+
+.galeria-perfume {
+    position: relative;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #eee9e1;
+    border-radius: 10px;
+}
+
+.imagen-principal {
+    width: 100%;
+    height: 530px;
+    background: #faf8f5;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.imagen-principal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+    transition: transform 0.4s ease;
+}
+
+.galeria-perfume:hover .imagen-principal img {
+    transform: scale(1.035);
+}
+
+.etiqueta-producto {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    background: #b9975b;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* INFORMACIÓN DEL PRODUCTO */
+
+.informacion-perfume {
+    padding-top: 10px;
+}
+
+.marca-detalle {
+    color: #b08b50;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.nombre-detalle {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    color: #252525;
+    margin: 0 0 15px;
+}
+
+.subtitulo-detalle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.descripcion-detalle {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+    color: #686868;
+    max-width: 520px;
+    margin: 18px 0 25px;
+    letter-spacing: 0.2px;
+}
+
+/* NOTAS Y FAMILIA OLFATIVA */
+
+.datos-olfativos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.dato-olfativo {
+    background: #faf8f4;
+    padding: 18px;
+    border: 1px solid #eee8dc;
+    border-radius: 7px;
+    transition: border-color 0.3s ease;
+}
+
+.dato-olfativo:hover {
+    border-color: #b9975b;
+}
+
+.dato-olfativo span {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.dato-olfativo strong {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #333;
+}
+
+.dato-olfativo span {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.dato-olfativo strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* SELECTOR DE TAMAÑOS */
+
+.titulo-presentaciones {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 25px 0 13px;
+}
+
+.opciones-presentacion {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.presentacion-detalle {
+    flex: 1;
+    min-width: 100px;
+    padding: 15px 12px;
+    border: 1px solid #e4ddd2;
+    background: #fff;
+    color: #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.presentacion-detalle:hover {
+    border-color: #b9975b;
+    background: #faf8f4;
+}
+
+.presentacion-detalle.activo {
+    border: 1px solid #b9975b;
+    background: #faf6ed;
+    color: #9b773f;
+    font-weight: 600;
+}
+
+.presentacion-detalle.agotado {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    background: #f5f5f5;
+}
+
+.presentacion-detalle strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.presentacion-detalle span {
+    font-size: 12px;
+}
+
+.presentacion-detalle.activo {
+    background: #292929;
+    color: white;
+    border-color: #292929;
+}
+
+.presentacion-detalle.agotado {
+    opacity: .45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* PRECIO */
+
+.precio-detalle {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin: 25px 0;
+}
+
+/* CANTIDAD */
+
+.cantidad-detalle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px solid #e7e2da;
+    border-bottom: 1px solid #e7e2da;
+}
+
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.control-cantidad button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.total-detalle {
+    font-size: 15px;
+}
+
+.total-detalle strong {
+    font-size: 21px;
+    margin-left: 8px;
+}
+
+/* BOTONES DE COMPRA */
+
+.botones-compra {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-comprar-detalle,
+.btn-consultar-detalle {
+    padding: 15px;
+    border-radius: 30px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-comprar-detalle {
+    flex: 1;
+    border: none;
+    background: #b9975b;
+    color: white;
+}
+
+.btn-consultar-detalle {
+    border: 1px solid #ded8cf;
+    background: white;
+    color: #292929;
+}
+
+.btn-comprar-detalle:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* BENEFICIOS */
+
+.beneficios-detalle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.beneficio-detalle {
+    padding: 15px 5px;
+    font-size: 12px;
+    color: #666;
+    border-right: 1px solid #ded8cf;
+}
+
+.beneficio-detalle:last-child {
+    border-right: none;
+}
+
+/* PRODUCTOS RELACIONADOS */
+
+.relacionados-perfume {
+    margin-top: 45px;
+}
+
+.titulo-relacionados {
+    font-family: 'Jost', sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+#productos-relacionados {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 180px));
+    justify-content: start;
+    gap: 15px;
+}
+
+.relacionado-card {
+    min-width: 0;
+    transition: transform 0.3s ease;
+}
+
+.relacionado-card:hover {
+    transform: translateY(-5px);
+}
+
+.relacionado-card a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.relacionado-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #fff;
+    transition: transform 0.3s ease;
+}
+
+.relacionado-card:hover img {
+    transform: scale(1.04);
+}
+
+.relacionado-card h3 {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #292929;
+    margin: 8px 0 4px;
+    line-height: 1.4;
+}
+
+.relacionado-card p {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin: 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.relacionado-card strong {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #b08d57;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .detalle-perfume {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .imagen-principal {
+        height: 420px;
+    }
+
+    .nombre-detalle {
+        font-size: 34px;
+    }
+#productos-relacionados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.relacionado-card img {
+    height: 150px;
+}
+
+.relacionado-card h3 {
+    font-size: 13px;
+}
+}
+
+@media (max-width: 480px) {
+    .pagina-perfume {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .imagen-principal {
+        height: 340px;
+    }
+
+    .nombre-detalle {
+        font-size: 30px;
+    }
+
+    .botones-compra {
+        flex-direction: column;
+    }
+
+    .beneficios-detalle {
+        font-size: 10px;
+    }
+}
+
+/* RENDIMIENTO DE DECANTS */
+
+.rendimiento-decant {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #faf8f4;
+    border: 1px solid #eee8dc;
+    border-left: 3px solid #b9975b;
+    border-radius: 6px;
+    animation: aparecerRendimiento 0.3s ease;
+}
+
+.rendimiento-decant span {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.rendimiento-decant strong {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #9b773f;
+}
+
+@keyframes aparecerRendimiento {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* MATICES OLFATIVOS */
+#matices-perfume {
+    display: block;
+    margin-top: 4px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #8b806f;
+    letter-spacing: 0;
+}

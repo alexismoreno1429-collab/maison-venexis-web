@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume · Maison Venexis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="catalogo.css">
+    <link rel="stylesheet" href="perfume.css">
+</head>
+<body>
+
+    <div class="aviso">MAISON VENEXIS · FRAGANCIAS EXCLUSIVAS</div>
+
+    <header class="cabecera">
+        <div class="cabecera-izq">
+            <a href="index.html" class="cabecera-logo">MAISON VENEXIS</a>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="index.html#contacto">Contacto</a>
+            </nav>
+        </div>
+
+        <div class="cabecera-iconos">
+            <button class="icono-btn" id="btn-buscar" aria-label="Buscar">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M20 20l-4-4"/>
+                </svg>
+            </button>
+
+            <button class="icono-btn carrito-btn" id="btn-carrito" aria-label="Abrir carrito">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M5 8h14l-1 12H6L5 8z"/>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                </svg>
+                <span class="carrito-contador" id="contador-carrito">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="buscador" id="buscador">
+        <input type="search" id="campo-buscar" placeholder="Buscar perfumes..." autocomplete="off">
+        <button id="cerrar-buscar" aria-label="Cerrar búsqueda">✕</button>
+    </div>
+
+    <main class="pagina-perfume">
+
+        <div class="ruta-perfume">
+            <a href="index.html">Inicio</a> /
+            <a href="catalogo.html">Catálogo</a> /
+            <span id="ruta-nombre">Perfume</span>
+        </div>
+
+        <section class="detalle-perfume">
+
+            <div class="galeria-perfume">
+                <span class="etiqueta-producto" id="etiqueta-producto">Fragancia</span>
+
+                <div class="imagen-principal">
+                    <img id="imagen-perfume" src="" alt="Fotografía del perfume">
+                </div>
+            </div>
+
+            <div class="informacion-perfume">
+
+                <p class="marca-detalle" id="marca-perfume">MAISON VENEXIS</p>
+
+                <h1 class="nombre-detalle" id="nombre-perfume">
+                    Cargando perfume...
+                </h1>
+
+                <p class="subtitulo-detalle" id="subtitulo-perfume">
+                    Fragancia exclusiva
+                </p>
+
+                <p class="descripcion-detalle" id="descripcion-perfume"></p>
+
+                <div class="datos-olfativos">
+<div class="dato-olfativo">
+    <span>Familia olfativa</span>
+    <strong id="familia-perfume">Por descubrir</strong>
+    <small id="matices-perfume"></small>
+</div>
+                    <div class="dato-olfativo">
+                        <span>Presentación</span>
+                        <strong id="tipo-perfume">Perfume</strong>
+                    </div>
+                </div>
+
+                <h3 class="titulo-presentaciones">Selecciona tu presentación</h3>
+
+                <div class="opciones-presentacion" id="opciones-presentacion"></div>
+
+                <h2 class="precio-detalle" id="precio-perfume">S/ 0.00</h2>
+
+                <div class="cantidad-detalle">
+                    <span>Cantidad</span>
+
+                    <div class="control-cantidad">
+                        <button type="button" id="cantidad-menos">−</button>
+                        <strong id="cantidad">1</strong>
+                        <button type="button" id="cantidad-mas">+</button>
+                    </div>
+                </div>
+
+                <div class="total-detalle">
+                    Total:
+                    <strong id="total-perfume">S/ 0.00</strong>
+                </div>
+
+                <div class="botones-compra">
+                    <button class="btn-comprar-detalle" id="agregar-detalle">
+                        AGREGAR AL CARRITO
+                    </button>
+
+                    <a href="#" class="btn-consultar-detalle" id="consultar-whatsapp">
+                        CONSULTAR POR WHATSAPP
+                    </a>
+                </div>
+
+                <div class="beneficios-detalle">
+                    <div class="beneficio-detalle">Envíos a todo Lima</div>
+                    <div class="beneficio-detalle">Atención personalizada</div>
+                    <div class="beneficio-detalle">Compra por WhatsApp</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="relacionados-perfume">
+            <h2 class="titulo-relacionados">También te puede interesar</h2>
+            <div id="productos-relacionados"></div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <h2 class="logo-pie">MAISON VENEXIS</h2>
+        <div class="linea-dorada"></div>
+        <p>Fragancias exclusivas · Estilo premium</p>
+        <hr>
+        <div class="pie-fila">
+            <span>© 2026 Maison Venexis</span>
+            <a href="#">Política de privacidad</a>
+            <span>Envíos a todo Lima</span>
+        </div>
+    </footer>
+
+    <!-- Carrito lateral -->
+    <div class="fondo-carrito" id="fondo-carrito"></div>
+
+    <aside class="panel-carrito" id="panel-carrito" aria-label="Tu selección">
+        <div class="panel-cabecera">
+            <h2>Tu selección</h2>
+            <button id="cerrar-carrito" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="panel-items" id="items-carrito"></div>
+
+        <div class="panel-pie">
+            <div class="panel-total">
+                <span>Total estimado</span>
+                <strong id="total-carrito">S/ 0.00</strong>
+            </div>
+            <button class="btn-pedido" id="btn-pedido" disabled>
+                Revisar y continuar
+            </button>
+            <button class="btn-vaciar" id="btn-vaciar">
+                Vaciar selección
+            </button>
+            <p class="panel-nota">
+                El total final, stock y envío se confirman en WhatsApp.
+            </p>
+        </div>
+    </aside>
+<a href="https://wa.me/51974374060"
+   class="whatsapp-flotante"
+   target="_blank"
+   rel="noopener"
+   aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32"
+         fill="#fff" aria-hidden="true">
+        <path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.68-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.6c-1.99 0-3.94-.54-5.64-1.55l-.4-.24-4.06 1.05 1.08-3.96-.26-.41A10.57 10.57 0 0 1 5.4 16c0-5.86 4.75-10.6 10.6-10.6S26.6 10.14 26.6 16 21.86 26.6 16.003 26.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="perfume.js"></script>
+<script src="carrito.js"></script>
+</body>
+</html>

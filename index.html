@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Venexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="aviso">Bienvenido · Envíos a todo el Perú</div>
+
+  <!-- Menú -->
+  <!-- Cabecera -->
+  <header class="cabecera">
+    <div class="cabecera-izq">
+      <a href="index.html" class="cabecera-logo">MAISON VENEXIS</a>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="cabecera-iconos">
+      <!-- Buscar (abre el catálogo con el buscador listo) -->
+      <a href="catalogo.html?buscar=1" class="icono-btn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <!-- Usuario -->
+      <button class="icono-btn" id="btn-usuario" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <!-- Carrito -->
+      <button class="icono-btn carrito-btn" id="btn-carrito" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="carrito-contador" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+  <!-- Portada -->
+<section class="portada" id="inicio">
+    <div class="portada-texto">
+        <span class="portada-etiqueta">EL ARTE DE ELEGIR TU FRAGANCIA</span>
+        <h1>MAISON VENEXIS</h1>
+        <div class="portada-linea"></div>
+        <p>Fragancias que expresan tu esencia y definen tu estilo.</p>
+        <a href="catalogo.html" class="boton-claro">
+            DESCUBRIR COLECCIÓN
+        </a>
+    </div>
+</section>
+<!-- PROMOCIÓN ESPECIAL DE NAVIDAD -->
+<section class="seccion-promocion" id="promocion-navidad">
+    <a href="catalogo.html" aria-label="Ver perfumes en promoción">
+        <img
+            src="imagenes/inicio/promocion-navidad.webp.png"
+            alt="Oferta especial de Navidad Maison Venexis"
+        >
+    </a>
+    <div class="promocion-comunidad">
+        <p>¿Quieres enterarte de nuestras próximas ofertas?</p>
+        <a
+            href="https://chat.whatsapp.com/I1uOVoiW5MK9EiLhKm8J9V"
+            target="_blank"
+            rel="noopener"
+            class="boton-comunidad-promocion"
+        >
+            ÚNETE A NUESTRA COMUNIDAD
+        </a>
+        <span>Ofertas exclusivas · Nuevos perfumes · Reposiciones</span>
+    </div>
+</section>
+  <!-- Dos tarjetas grandes -->
+  <section class="tarjetas">
+    <div class="tarjeta tarjeta-1">
+      <small>DECANTS 3, 5, 10 ML</small>
+      <h2>Prueba antes de enamorarte</h2>
+      <p>Desde S/. 13.90</p>
+    </div>
+    <div class="tarjeta tarjeta-2">
+      <small>PERFUMES EQUIVALENTES</small>
+      <h2>Tu fragancia favorita en 30 ml o 100 ml</h2>
+      <p>30 ml · S/. 28.90 &nbsp;|&nbsp; 100 ml · S/. 78.10</p>
+    </div>
+  </section>
+<!-- ¿QUÉ ES UN DECANT? -->
+<section class="seccion seccion-info-decant" id="info-decant">
+    <div class="info-decant-contenedor">
+        <div class="info-decant-imagen">
+            <img
+                src="imagenes/inicio/decant-informativo.jpg"
+                alt="Presentación de un perfume decant"
+            >
+        </div>
+        <div class="info-decant-texto">
+            <span class="info-decant-etiqueta">DESCUBRE UNA NUEVA EXPERIENCIA</span>
+            <h2>¿Qué es un decant?</h2>
+            <div class="info-decant-linea"></div>
+            <p>
+                Un decant es una muestra de perfume original que se extrae
+                directamente de su frasco y se envasa en un atomizador más
+                pequeño, por ejemplo de 3 ml, 5 ml o 10 ml, sin alterar
+                la fragancia y manteniendo su aroma, concentración y calidad.
+            </p>
+            <a href="catalogo.html?tipo=Decant" class="info-decant-boton">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+</section>
+  <!-- Decants -->
+  <section class="seccion" id="decants">
+    <h2 class="titulo">DECANTS 3,5,10 ML</h2>
+    <div class="linea-dorada"></div>
+    <p class="subtitulo">Las fragancias más buscadas, en formato para probar o llevar contigo.</p>
+<div class="contenedor-carrusel-decants">
+    <button class="flecha-carrusel flecha-izquierda" id="flecha-anterior" type="button">
+        &#8592;
+    </button>
+    <div class="carrusel-decants">
+        <div class="productos" id="lista-decants-inicio">
+        </div>
+    </div>
+    <button class="flecha-carrusel flecha-derecha" id="flecha-siguiente" type="button">
+        &#8594;
+    </button>
+</div>
+     <a href="catalogo.html?tipo=Decant" class="boton-borde">Ver todos</a>
+  </section>
+<!-- ¿QUÉ SON LOS PERFUMES EQUIVALENTES? -->
+<section class="seccion seccion-info-equivalentes" id="info-equivalentes">
+    <div class="info-equivalentes-contenedor">
+        <div class="info-equivalentes-imagen">
+            <img
+                src="imagenes/inicio/equivalentes-informativo.jpg"
+                alt="Perfumes equivalentes Maison Venexis"
+            >
+        </div>
+        <div class="info-equivalentes-texto">
+            <span class="info-equivalentes-etiqueta">
+                DESCUBRE TU ESENCIA IDEAL
+            </span>
+            <h2>¿Qué son los perfumes equivalentes?</h2>
+            <div class="info-equivalentes-linea"></div>
+            <p>
+                Los perfumes equivalentes son fragancias inspiradas en los
+                aromas de reconocidos perfumes de diseñador. Ofrecen una
+                experiencia olfativa similar, con opciones para disfrutar
+                de tu esencia favorita en diferentes presentaciones de
+                30 ml y 100 ml, ideales para acompañarte en cada ocasión.
+            </p>
+            <p class="info-equivalentes-asesoria">
+                ¿No sabes cuál elegir? Recibe asesoría personalizada
+                y encuentra la fragancia ideal para ti.
+            </p>
+            <a
+                href="https://wa.me/51974374060?text=Hola,%20quisiera%20asesor%C3%ADa%20sobre%20los%20perfumes%20equivalentes."
+                class="info-equivalentes-whatsapp"
+                target="_blank"
+                rel="noopener"
+            >
+                Consultar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+<!-- PERFUMES EQUIVALENTES -->
+<section class="seccion" id="equivalentes-inicio">
+    <h2 class="titulo">EQUIVALENTES 30 Y 100 ML</h2>
+    <div class="linea-dorada"></div>
+    <p class="subtitulo">
+        Inspirados en las fragancias más deseadas. Elige el tamaño que va contigo.
+    </p>
+    <div class="contenedor-carrusel-equivalentes">
+        <button
+            class="flecha-carrusel flecha-izquierda"
+            id="flecha-anterior-equivalentes"
+            type="button"
+        >
+            &#8592;
+        </button>
+        <div class="carrusel-equivalentes">
+
+            <div class="productos" id="lista-equivalentes-inicio">
+            </div>
+        </div>
+        <button
+            class="flecha-carrusel flecha-derecha"
+            id="flecha-siguiente-equivalentes"
+            type="button"
+        >
+            &#8594;
+        </button>
+    </div>
+    <a href="catalogo.html" class="boton-borde">
+        Ver todos
+    </a>
+</section>
+  <!-- Banner oscuro -->
+  <section class="banner">
+    <div class="banner-texto">
+      <small>PERFUMES EQUIVALENTES</small>
+      <h2>TU ESENCIA,<br>TU PODER.</h2>
+      <div class="linea-dorada izq"></div>
+      <p>Inspirados en las fragancias más deseadas. Elige el tamaño que va contigo.</p>
+    </div>
+    <div class="banner-precios">
+      <div class="precios">
+        <div><small>30 ML</small><strong>S/. 28.90</strong></div>
+        <div><small>100 ML</small><strong>S/. 78.10</strong></div>
+      </div>
+      <a href="https://wa.me/51974374060?text=Hola,%20quiero%20elegir%20mi%20perfume" class="boton-claro" target="_blank">Elegir mi perfume</a>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="beneficios">
+    <div>
+      <div class="linea-dorada"></div>
+      <h4>DECANTS</h4>
+      <p>Conoce una fragancia de verdad antes de invertir en el frasco completo.</p>
+    </div>
+    <div>
+      <div class="linea-dorada"></div>
+      <h4>PRECIOS CLAROS</h4>
+      <p>Equivalentes a precio fijo según el tamaño, sin sorpresas al pagar.</p>
+    </div>
+    <div>
+      <div class="linea-dorada"></div>
+      <h4>ASESORÍA PERSONALIZADA</h4>
+      <p>Escríbenos y te ayudamos a encontrar el aroma que va con tu estilo.</p>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="pie" id="contacto">
+    <h2 class="logo-pie">MAISON VENEXIS</h2>
+    <div class="linea-dorada"></div>
+    <p>Fragancias exclusivas · Estilo premium</p>
+    <hr>
+    <div class="pie-fila">
+      <span>© 2026 Maison Venexis</span>
+      <a href="#">Política de privacidad</a>
+      <span>Hecho con HTML y CSS</span>
+    </div>
+  </footer>
+    <!-- Carrito -->
+  <div class="fondo-carrito" id="fondo-carrito"></div>
+  <aside class="panel-carrito" id="panel-carrito" aria-label="Tu selección">
+    <div class="panel-cabecera">
+      <h2>Tu selección</h2>
+      <button id="cerrar-carrito" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="panel-items" id="items-carrito"></div>
+
+    <div class="panel-pie">
+      <div class="panel-total">
+        <span>Total estimado</span>
+        <strong id="total-carrito">S/ 0.00</strong>
+      </div>
+      <button class="btn-pedido" id="btn-pedido" disabled>Revisar y continuar</button>
+      <button class="btn-vaciar" id="btn-vaciar">Vaciar selección</button>
+      <p class="panel-nota">El total final, stock y envío se confirman en WhatsApp.</p>
+    </div>
+  </aside>
+ <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/51974374060?text=Hola, %20quiero%20información%20de%20sus%20perfumes"
+     class="whatsapp-flotante"
+     target="_blank"
+     rel="noopener"
+     aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="#fff" aria-hidden="true">
+      <path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.68-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.6c-1.99 0-3.94-.54-5.64-1.55l-.4-.24-4.06 1.05 1.08-3.96-.26-.41A10.57 10.57 0 0 1 5.4 16c0-5.86 4.75-10.6 10.6-10.6S26.6 10.14 26.6 16 21.86 26.6 16.003 26.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const lista = document.getElementById("lista-decants-inicio");
+    if (!lista) return;
+
+    let productos = [];
+
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("productos")
+            .select("*");
+
+        if (error) throw error;
+
+        productos = data || [];
+
+    } catch (error) {
+        console.error("Error al cargar los decants desde Supabase:", error);
+        lista.textContent = "No se pudieron cargar los decants.";
+        return;
+    }
+
+    const nombresDestacados = [
+        "Odyssey Mandarin Sky",
+        "9 PM Night Out",
+        "Hawas Pink",
+        "Eclaire",
+        "Odyssey Acqua",
+        "Khamrah Qahwa",
+        "9 AM Dive"
+    ];
+
+    const decantsDisponibles = productos.filter(producto =>
+        producto.tipo === "Decant"
+    );
+
+    const decants = nombresDestacados
+        .map(nombreDestacado =>
+            decantsDisponibles.find(producto =>
+                (producto.nombre || "").trim().toLowerCase() ===
+                nombreDestacado.toLowerCase()
+            )
+        )
+        .filter(Boolean);
+
+    lista.innerHTML = "";
+    if (decants.length === 0) {
+        lista.textContent = "Próximamente tendremos nuevos decants.";
+        return;
+    }
+    decants.forEach(perfume => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "producto";
+        tarjeta.dataset.id = perfume.id;
+        tarjeta.dataset.nombre = perfume.nombre || "";
+        const presentaciones = Array.isArray(perfume.presentaciones)
+            ? perfume.presentaciones
+            : [{
+                tamano: perfume.tamano || "5 ml",
+                precio: Number(perfume.precio) || 0,
+                estado: "Disponible"
+            }];
+        const foto = document.createElement("div");
+        foto.className = "foto";
+        foto.style.cursor = "pointer";
+        if (perfume.imagen) {
+            const imagen = document.createElement("img");
+            imagen.src = perfume.imagen;
+            imagen.alt = perfume.nombre || "Perfume";
+            imagen.loading = "lazy";
+            imagen.style.width = "100%";
+            imagen.style.height = "100%";
+            imagen.style.objectFit = "contain";
+            foto.appendChild(imagen);
+        }
+        function abrirDetalle() {
+            window.location.href =
+                "perfume.html?id=" + encodeURIComponent(perfume.id);
+        }
+        foto.addEventListener("click", abrirDetalle);
+        const marca = document.createElement("p");
+        marca.className = "marca-producto";
+        marca.textContent = perfume.marca || "Maison Venexis";
+        const nombre = document.createElement("h3");
+        nombre.textContent = (perfume.nombre || "").toUpperCase();
+        nombre.style.cursor = "pointer";
+        nombre.addEventListener("click", abrirDetalle);
+        const descripcion = document.createElement("p");
+        descripcion.className = "descripcion-tamano";
+        descripcion.textContent = "Decant";
+        const precio = document.createElement("span");
+        precio.className = "precio-producto";
+        const selector = document.createElement("div");
+        selector.className = "selector-tamanos";
+        const boton = document.createElement("button");
+        boton.className = "btn-agregar";
+        boton.textContent = "Agregar";
+        const presentacionInicial = presentaciones.find(p =>
+            p.tamano === "5 ml" &&
+            String(p.estado).trim().toLowerCase() === "disponible"
+        );
+        presentaciones.forEach(presentacion => {
+            const opcion = document.createElement("button");
+            opcion.type = "button";
+            opcion.className = "opcion-tamano";
+            opcion.textContent = presentacion.tamano;
+            const disponible =
+                String(presentacion.estado).trim().toLowerCase() === "disponible";
+            if (!disponible) {
+                opcion.disabled = true;
+                opcion.classList.add("agotado");
+                opcion.title = "Agotado";
+            } else {
+                opcion.addEventListener("click", function () {
+                    selector.querySelectorAll(".opcion-tamano")
+                        .forEach(btn => btn.classList.remove("activo"));
+                    opcion.classList.add("activo");
+                    tarjeta.dataset.tamano = presentacion.tamano;
+                    tarjeta.dataset.precio = Number(presentacion.precio) || 0;
+                    precio.textContent =
+                        "S/. " + Number(presentacion.precio).toFixed(2);
+                    descripcion.textContent = "Decant de " + presentacion.tamano;
+                    boton.disabled = false;
+                    boton.textContent = "Agregar";
+                });
+            }
+            selector.appendChild(opcion);
+        });
+        if (presentacionInicial) {
+            const indice = presentaciones.indexOf(presentacionInicial);
+            selector.children[indice].click();
+        } else {
+            precio.textContent = "Agotado";
+            boton.disabled = true;
+            boton.textContent = "Agotado";
+        }
+        tarjeta.append(
+            foto,
+            marca,
+            nombre,
+            descripcion,
+            precio,
+            selector,
+            boton
+        );
+        lista.appendChild(tarjeta);
+    });
+});
+</script>
+<script>
+// Arrastrar el carrusel de decants con el mouse
+document.addEventListener("DOMContentLoaded", function () {
+    const carrusel = document.querySelector(".carrusel-decants");
+    if (!carrusel) return;
+    let arrastrando = false;
+    let inicioX = 0;
+    let desplazamientoInicial = 0;
+    let seArrastro = false;
+    carrusel.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        arrastrando = true;
+        seArrastro = false;
+        inicioX = e.clientX;
+        desplazamientoInicial = carrusel.scrollLeft;
+        carrusel.style.cursor = "grabbing";
+    });
+    carrusel.addEventListener("pointermove", function (e) {
+        if (!arrastrando) return;
+        const distancia = e.clientX - inicioX;
+        if (Math.abs(distancia) > 5) {
+            seArrastro = true;
+        }
+        if (seArrastro) {
+            carrusel.scrollLeft = desplazamientoInicial - distancia;
+        }
+    });
+    function terminarArrastre() {
+        arrastrando = false;
+        carrusel.style.cursor = "grab";
+    }
+    carrusel.addEventListener("pointerup", terminarArrastre);
+    carrusel.addEventListener("pointercancel", terminarArrastre);
+    carrusel.addEventListener("click", function (e) {
+        if (seArrastro) {
+            e.preventDefault();
+            e.stopPropagation();
+            seArrastro = false;
+        }
+    }, true);
+});
+</script>
+<script>
+// Controlar el carrusel con las flechas
+document.addEventListener("DOMContentLoaded", function () {
+    const carrusel = document.querySelector(
+        "#decants .carrusel-decants"
+    );
+    const lista = document.getElementById("lista-decants-inicio");
+    const anterior = document.getElementById("flecha-anterior");
+    const siguiente = document.getElementById("flecha-siguiente");
+    if (!carrusel || !lista || !anterior || !siguiente) return;
+    function moverCarrusel(direccion) {
+        const tarjeta = lista.querySelector(".producto");
+        if (!tarjeta) return;
+        const espacio = parseFloat(
+            getComputedStyle(lista).gap
+        ) || 0;
+        const distancia = tarjeta.getBoundingClientRect().width + espacio;
+        carrusel.scrollBy({
+            left: distancia * direccion,
+            behavior: "smooth"
+        });
+    }
+    anterior.addEventListener("click", function () {
+        moverCarrusel(-1);
+    });
+    siguiente.addEventListener("click", function () {
+        moverCarrusel(1);
+    });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const lista = document.getElementById("lista-equivalentes-inicio");
+    if (!lista) return;
+
+    let productos = [];
+
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("productos")
+            .select("*");
+
+        if (error) throw error;
+
+        productos = data || [];
+
+    } catch (error) {
+        console.error("Error al cargar equivalentes desde Supabase:", error);
+        lista.textContent = "No se pudieron cargar los equivalentes.";
+        return;
+    }
+
+    const nombresDestacados = [
+        "Valentino Uomo",
+        "Coconut",
+        "Khamrah Good Girl",
+        "Mandarin Sky",
+        "Mango Temptation",
+        "9 Am Dive",
+        "Valentino Born in Roma Donna",
+        "Valentino Intense"
+    ];
+
+    const equivalentesDisponibles = productos.filter(perfume =>
+        perfume.tipo !== "Decant"
+    );
+
+    const equivalentes = nombresDestacados
+        .map(nombreDestacado =>
+            equivalentesDisponibles.find(perfume =>
+                (perfume.nombre || "").trim().toLowerCase() ===
+                nombreDestacado.toLowerCase()
+            )
+        )
+        .filter(Boolean);
+
+    lista.innerHTML = "";
+
+    if (equivalentes.length === 0) {
+        lista.textContent = "Próximamente tendremos nuevos equivalentes.";
+        return;
+    }
+
+    equivalentes.forEach(perfume => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "producto";
+        tarjeta.dataset.id = perfume.id;
+        tarjeta.dataset.nombre = perfume.nombre || "";
+
+        const presentaciones = Array.isArray(perfume.presentaciones)
+            ? perfume.presentaciones.filter(p =>
+                p.tamano === "30 ml" || p.tamano === "100 ml"
+            )
+            : [{
+                tamano: perfume.tamano || "30 ml",
+                precio: Number(perfume.precio) || 0,
+                estado: "Disponible"
+            }];
+
+        const foto = document.createElement("div");
+        foto.className = "foto";
+        foto.style.cursor = "pointer";
+
+        if (perfume.imagen) {
+            const imagen = document.createElement("img");
+            imagen.src = perfume.imagen;
+            imagen.alt = perfume.nombre || "Perfume";
+            imagen.loading = "lazy";
+            imagen.style.width = "100%";
+            imagen.style.height = "100%";
+            imagen.style.objectFit = "contain";
+            foto.appendChild(imagen);
+        }
+
+        function abrirDetalle() {
+            window.location.href =
+                "perfume.html?id=" + encodeURIComponent(perfume.id);
+        }
+
+        foto.addEventListener("click", abrirDetalle);
+
+        const marca = document.createElement("p");
+        marca.className = "marca-producto";
+        marca.textContent = perfume.marca || "Maison Venexis";
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = (perfume.nombre || "").toUpperCase();
+        nombre.style.cursor = "pointer";
+        nombre.addEventListener("click", abrirDetalle);
+
+        const descripcion = document.createElement("p");
+        descripcion.className = "descripcion-tamano";
+        descripcion.textContent = "Equivalente";
+
+        const precio = document.createElement("span");
+        precio.className = "precio-producto";
+
+        const selector = document.createElement("div");
+        selector.className = "selector-tamanos";
+
+        const boton = document.createElement("button");
+        boton.className = "btn-agregar";
+        boton.textContent = "Agregar";
+
+        const primeraDisponible = presentaciones.find(p =>
+            String(p.estado).trim().toLowerCase() === "disponible"
+        );
+
+        presentaciones.forEach(presentacion => {
+            const opcion = document.createElement("button");
+            opcion.type = "button";
+            opcion.className = "opcion-tamano";
+            opcion.textContent = presentacion.tamano;
+
+            const disponible =
+                String(presentacion.estado).trim().toLowerCase() === "disponible";
+
+            if (!disponible) {
+                opcion.disabled = true;
+                opcion.classList.add("agotado");
+                opcion.title = "Agotado";
+            } else {
+                opcion.addEventListener("click", function () {
+                    selector.querySelectorAll(".opcion-tamano")
+                        .forEach(btn => btn.classList.remove("activo"));
+
+                    opcion.classList.add("activo");
+
+                    tarjeta.dataset.tamano = presentacion.tamano;
+                    tarjeta.dataset.precio = Number(presentacion.precio) || 0;
+
+                    precio.textContent =
+                        "S/. " + Number(presentacion.precio).toFixed(2);
+
+                    boton.disabled = false;
+                    boton.textContent = "Agregar";
+                });
+            }
+
+            selector.appendChild(opcion);
+        });
+
+        if (primeraDisponible) {
+            const indice = presentaciones.indexOf(primeraDisponible);
+            selector.children[indice].click();
+        } else {
+            precio.textContent = "Agotado";
+            boton.disabled = true;
+            boton.textContent = "Agotado";
+        }
+        tarjeta.append(
+            foto,
+            marca,
+            nombre,
+            descripcion,
+            precio,
+            selector,
+            boton
+        );
+        lista.appendChild(tarjeta);
+    });
+});
+</script>
+    <script src="carrito.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const carrusel = document.querySelector(
+        "#equivalentes-inicio .carrusel-equivalentes"
+    );
+    const lista = document.getElementById("lista-equivalentes-inicio");
+    const anterior = document.getElementById("flecha-anterior-equivalentes");
+    const siguiente = document.getElementById("flecha-siguiente-equivalentes");
+    if (!carrusel || !lista || !anterior || !siguiente) return;
+    function moverCarrusel(direccion) {
+        const tarjeta = lista.querySelector(".producto");
+        if (!tarjeta) return;
+        const espacio = parseFloat(getComputedStyle(lista).gap) || 0;
+        const distancia = tarjeta.getBoundingClientRect().width + espacio;
+        carrusel.scrollBy({
+            left: distancia * direccion,
+            behavior: "smooth"
+        });
+    }
+    anterior.addEventListener("click", () => moverCarrusel(-1));
+    siguiente.addEventListener("click", () => moverCarrusel(1));
+});
+</script>
+<!-- POPUP COMUNIDAD MAISON VENEXIS -->
+<div class="popup-comunidad" id="popup-comunidad">
+    <div class="popup-contenido">
+        <!-- Panel del logo -->
+        <div class="popup-panel-logo">
+            <span class="popup-marca">MAISON VENEXIS</span>
+
+            <img
+                src="imagenes/inicio/logo-maison-venexis.webp.png"
+                alt="Logo Maison Venexis"
+            >
+            <span class="popup-frase-logo">
+                FRAGANCIAS EXCLUSIVAS
+            </span>
+        </div>
+        <!-- Panel informativo -->
+        <div class="popup-panel-info">
+            <button
+                type="button"
+                class="popup-cerrar"
+                id="popup-cerrar"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+            <span class="popup-etiqueta">
+                COMUNIDAD MAISON VENEXIS
+            </span>
+            <h2>
+                Las novedades de tu próxima fragancia, primero aquí.
+            </h2>
+            <p class="popup-descripcion">
+                Únete a nuestro grupo de WhatsApp para conocer
+                los perfumes disponibles, nuevos decants y
+                reposiciones de stock.
+            </p>
+            <ul class="popup-beneficios">
+                <li>Novedades y reposiciones de stock</li>
+                <li>Nuevas fragancias y decants</li>
+                <li>Ofertas y novedades exclusivas</li>
+            </ul>
+            <div class="popup-acciones">
+                <a
+                    href="https://chat.whatsapp.com/I1uOVoiW5MK9EiLhKm8J9V"
+                    target="_blank"
+                    rel="noopener"
+                    class="popup-boton-whatsapp"
+                >
+                    Unirme al grupo de WhatsApp
+                    <span>↗</span>
+                </a>
+                <button
+                    type="button"
+                    class="popup-ahora-no"
+                    id="popup-ahora-no"
+                >
+                    Ahora no
+                </button>
+            </div>
+            <label class="popup-recordar">
+                <input type="checkbox" id="popup-no-mostrar">
+                No volver a mostrar en este dispositivo
+            </label>
+            <p class="popup-nota">
+                Te esperamos en la comunidad Maison Venexis.
+            </p>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const popup = document.getElementById("popup-comunidad");
+    const cerrar = document.getElementById("popup-cerrar");
+    const ahoraNo = document.getElementById("popup-ahora-no");
+    const noMostrar = document.getElementById("popup-no-mostrar");
+    const CLAVE_POPUP = "maison-venexis-popup-oculto";
+    // Mostrar el popup si el cliente no eligió ocultarlo
+    if (localStorage.getItem(CLAVE_POPUP) !== "si") {
+        setTimeout(function () {
+            popup.classList.add("mostrar");
+        }, 700);
+    }
+    // Cerrar el popup
+    function cerrarPopup() {
+        // Guardar la preferencia si marcó la casilla
+        if (noMostrar.checked) {
+            localStorage.setItem(CLAVE_POPUP, "si");
+        }
+        popup.classList.remove("mostrar");
+    }
+    // Botón X
+    cerrar.addEventListener("click", cerrarPopup);
+    // Botón Ahora no
+    ahoraNo.addEventListener("click", cerrarPopup);
+    // Cerrar con la tecla Escape
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && popup.classList.contains("mostrar")) {
+            cerrarPopup();
+        }
+    });
+});
+</script>
+</body>
+</html>
