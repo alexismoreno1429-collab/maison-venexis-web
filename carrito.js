@@ -114,86 +114,70 @@ fila.querySelector('strong').textContent =
     panel.classList.remove('abierto');
     fondo.classList.remove('abierto');
   }
+
 // Agregar desde cualquier página (los botones "Agregar")
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
     const boton = e.target.closest('.btn-agregar');
     if (!boton) return;
-    // Evitar agregar productos agotados
+
     if (boton.disabled) return;
+
     const producto = boton.closest('.producto');
     const nombre = producto.dataset.nombre;
     const precio = parseFloat(producto.dataset.precio);
     const tamano = producto.dataset.tamano || "";
     const id = producto.dataset.id;
+
     if (!nombre || !Number.isFinite(precio) || precio <= 0) {
         alert("No se pudo agregar este producto. Revisa su presentación y precio.");
         return;
     }
-// Verificar disponibilidad actual del producto en Supabase
-if (!id) {
-    alert('No se pudo identificar este producto.');
-    return;
-}
 
-productoDisponible(id, tamano).then(disponible => {
-    if (!disponible) {
-        alert('Lo sentimos, esta presentación está agotada o ya no está disponible.');
-        boton.disabled = true;
-        boton.textContent = 'Agotado';
+    if (!id) {
+        alert("No se pudo identificar este producto.");
         return;
     }
 
-    // Obtener la cantidad elegida
-    const cantidadElegida = Math.max(
-        1,
-        parseInt(producto.dataset.cantidad || "1", 10)
-    );
+    // Evitar clics repetidos mientras se comprueba el stock
+    boton.disabled = true;
 
-    const existente = carrito.find(p =>
-        p.nombre === nombre &&
-        (p.tamano || "") === tamano
-    );
-    if (existente) {
-        existente.cantidad += cantidadElegida;
-        existente.precio = precio;
-        existente.id = id;
-    } else {
-        carrito.push({
-            id,
-            nombre,
-            precio,
-            tamano,
-            cantidad: cantidadElegida
-        });
+    try {
+        const disponible = await productoDisponible(id, tamano);
+
+        if (!disponible) {
+            alert("Lo sentimos, esta presentación está agotada o ya no está disponible.");
+            return;
+        }
+
+        // Obtener la cantidad seleccionada
+        const cantidadElegida = Math.max(
+            1,
+            parseInt(producto.dataset.cantidad || "1", 10)
+        );
+
+        // Buscar si el mismo perfume ya está en el carrito
+        const existente = carrito.find(p =>
+            p.id === id &&
+            (p.tamano || "") === tamano
+        );
+
+        if (existente) {
+            existente.cantidad += cantidadElegida;
+            existente.precio = precio;
+        } else {
+            carrito.push({
+                id,
+                nombre,
+                precio,
+                tamano,
+                cantidad: cantidadElegida
+            });
+        }
+        dibujar();
+        abrirCarrito();
+    } finally {
+        boton.disabled = false;
     }
-    dibujar();
-    abrirCarrito();
-});
-    // Obtener la cantidad elegida
-    const cantidadElegida = Math.max(
-        1,
-        parseInt(producto.dataset.cantidad || "1", 10)
-    );
-    // Buscar el mismo perfume con el mismo tamaño
-const existente = carrito.find(p =>
-    p.nombre === nombre &&
-    (p.tamano || "") === tamano
-);
-if (existente) {
-    existente.cantidad += cantidadElegida;
-    existente.precio = precio;
-    existente.id = id;
-} else {
-    carrito.push({
-        id,
-        nombre,
-        precio,
-        tamano,
-        cantidad: cantidadElegida
-    });
-}
-    dibujar();
-    abrirCarrito();
 });
   // Botones dentro del panel
   itemsCarrito.addEventListener('click', e => {
